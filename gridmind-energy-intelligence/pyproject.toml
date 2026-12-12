@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridmind-energy-intelligence"
+version = "1.0.0"
+description = "Energy demand forecasting, anomaly detection and battery dispatch optimisation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scikit-learn>=1.4",
+  "scipy>=1.11",
+  "streamlit>=1.32",
+  "plotly>=5.19"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["gridmind*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
