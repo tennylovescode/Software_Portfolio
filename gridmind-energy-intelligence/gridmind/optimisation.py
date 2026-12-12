@@ -31,8 +31,8 @@ def optimise_battery_dispatch(
     """Minimise import cost over an hourly horizon using scipy.optimize.linprog.
 
     Hourly intervals are assumed, so kW limits correspond numerically to kWh
-    per interval. Simultaneous charging and discharging is not economically
-    optimal under positive tariffs and a positive throughput penalty.
+    per interval. Solar surplus can be curtailed when the battery cannot
+    absorb it; exports are not modelled.
     """
     demand = np.asarray(demand_kwh, dtype=float)
     solar = np.asarray(solar_kwh, dtype=float)
@@ -56,25 +56,28 @@ def optimise_battery_dispatch(
     eta_charge = np.sqrt(round_trip_efficiency)
     eta_discharge = np.sqrt(round_trip_efficiency)
 
-    # Variable order: grid imports, charge, discharge, end-of-period SOC.
-    n = 4 * periods
+    # Variable order: grid imports, charge, discharge, SOC, solar curtailment.
+    n = 5 * periods
     grid_idx = np.arange(0, periods)
     charge_idx = np.arange(periods, 2 * periods)
     discharge_idx = np.arange(2 * periods, 3 * periods)
     soc_idx = np.arange(3 * periods, 4 * periods)
+    curtail_idx = np.arange(4 * periods, 5 * periods)
 
     objective = np.zeros(n)
     objective[grid_idx] = tariff
     objective[charge_idx] = throughput_cost
     objective[discharge_idx] = throughput_cost
+    objective[curtail_idx] = 0.0001
 
     a_eq = np.zeros((2 * periods, n))
     b_eq = np.zeros(2 * periods)
     for t in range(periods):
-        # Grid + discharge - charge = demand - solar.
+        # Grid + discharge - charge - curtailment = demand - solar.
         a_eq[t, grid_idx[t]] = 1
         a_eq[t, charge_idx[t]] = -1
         a_eq[t, discharge_idx[t]] = 1
+        a_eq[t, curtail_idx[t]] = -1
         b_eq[t] = demand[t] - solar[t]
 
         # SOC[t] = SOC[t-1] + eta_c*charge - discharge/eta_d.
@@ -96,6 +99,7 @@ def optimise_battery_dispatch(
         + [(0, max_power_kw)] * periods
         + [(0, max_power_kw)] * periods
         + [(0, capacity_kwh)] * periods
+        + [(0, None)] * periods
     )
 
     result = linprog(
@@ -114,6 +118,7 @@ def optimise_battery_dispatch(
     charge = result.x[charge_idx]
     discharge = result.x[discharge_idx]
     soc = result.x[soc_idx]
+    curtailment = result.x[curtail_idx]
     net_load = np.maximum(demand - solar, 0)
     baseline_cost = float(np.dot(net_load, tariff))
     optimised_cost = float(np.dot(grid, tariff))
@@ -125,6 +130,7 @@ def optimise_battery_dispatch(
         "grid_import_kwh": grid,
         "charge_kwh": charge,
         "discharge_kwh": discharge,
+        "solar_curtailment_kwh": curtailment,
         "state_of_charge_kwh": soc,
         "tariff_r_per_kwh": tariff,
     })
