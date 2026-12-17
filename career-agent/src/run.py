@@ -13,7 +13,7 @@ search = PROFILE["search"]
 candidate = PROFILE["candidate"]
 
 def clean(s):
-    return re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", " ", s or "")).strip()
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s or "")).strip()
 
 def score(item):
     text = (item.get("title","") + " " + item.get("summary","")).lower()
