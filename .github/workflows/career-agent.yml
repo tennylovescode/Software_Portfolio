@@ -1,5 +1,9 @@
 name: Career Agent
 on:
+  push:
+    paths:
+      - 'career-agent/**'
+      - '.github/workflows/career-agent.yml'
   workflow_dispatch:
   schedule:
     - cron: "0 7 * * 1"
