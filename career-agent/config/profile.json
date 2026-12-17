@@ -1,0 +1,70 @@
+{
+  "candidate": {
+    "citizenship": "South African",
+    "work_authorisation": "Authorised to work in South Africa",
+    "qualification": "BSc Computer Science and Physics, University of the Western Cape",
+    "academic_status": "Completed second year mainstream; entering final year in 2027",
+    "availability": "April 2027 for internships; confirm for other roles",
+    "employment_status": "Unemployed",
+    "experience": [
+      "Computational Physics Demonstrator"
+    ],
+    "skills": {
+      "programming": [
+        "Python",
+        "Java",
+        "C# (currently learning)"
+      ],
+      "frameworks": [
+        "Flask"
+      ],
+      "data": [
+        "Pandas",
+        "NumPy",
+        "SQLite"
+      ],
+      "systems": [
+        "Linux (intermediate)",
+        "Networking (intermediate)"
+      ],
+      "cloud": [
+        "Azure fundamentals (AZ-900 certification reported)",
+        "AWS (learning; no AWS certification reported)"
+      ]
+    },
+    "interests": [
+      "Software Development",
+      "Full Stack Development",
+      "Data Science",
+      "Cybersecurity",
+      "IT Support",
+      "Cloud Support"
+    ]
+  },
+  "search": {
+    "country": "South Africa",
+    "locations": [
+      "Cape Town",
+      "Remote",
+      "Western Cape",
+      "South Africa"
+    ],
+    "minimum_score": 65,
+    "max_applications_per_week": 10,
+    "max_recruiter_messages_per_week": 5,
+    "keywords": [
+      "junior software developer",
+      "software developer internship",
+      "graduate software engineer",
+      "junior full stack developer",
+      "Python developer",
+      "Java developer",
+      "C# developer",
+      "data analyst internship",
+      "cybersecurity internship",
+      "cloud support associate",
+      "IT internship",
+      "graduate programme technology"
+    ]
+  }
+}
