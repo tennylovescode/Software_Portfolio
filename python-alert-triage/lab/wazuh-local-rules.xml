@@ -1,0 +1,26 @@
+<group name="local,windows,sysmon,">
+
+  <!-- Sysmon Event ID 1: process creation with PowerShell -->
+  <rule id="100101" level="7">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe$</field>
+    <description>Lab detection: PowerShell process creation observed by Sysmon</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>process_creation,powershell,</group>
+  </rule>
+
+  <!-- Sysmon Event ID 13: registry value set under common Run-key locations -->
+  <rule id="100102" level="10">
+    <if_sid>61613</if_sid>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\CurrentVersion\\Run(Once)?\\</field>
+    <description>Lab detection: value written to a Windows Run/RunOnce registry key</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+    <group>registry_event,persistence,</group>
+  </rule>
+
+</group>
