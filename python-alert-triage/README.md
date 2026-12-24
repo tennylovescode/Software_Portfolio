@@ -99,6 +99,17 @@ The score shown above is an illustrative offline result; the sample IP is reserv
 
 This version ingests Wazuh JSON exports; it does not connect to a live Wazuh manager or indexer. A future extension could add authenticated Wazuh API retrieval, caching, additional threat-intelligence providers, asset criticality, and analyst feedback.
 
+## SOC lab extension
+
+The `lab/` folder contains a Wazuh home-lab deployment guide, starter local detection rules, and an exercise evidence log. The `reports/` folder contains an incident-report template and a plan for three evidence-based case studies. These are setup materials; they do not claim that the lab has been deployed or that simulations have been run.
+
+- [Home SOC lab setup](lab/README.md)
+- [Starter Wazuh local rules](lab/wazuh-local-rules.xml)
+- [Exercise evidence log](lab/EXERCISE-LOG.md)
+- [Incident response reports](reports/README.md)
+
+GitHub Actions runs the unit tests and sample triage command when this project changes. Check the repository's Actions tab for the latest run status.
+
 ## Project status
 
 Initial working implementation with offline parsing, explainable scoring, optional VirusTotal enrichment, sample data, and unit tests.
