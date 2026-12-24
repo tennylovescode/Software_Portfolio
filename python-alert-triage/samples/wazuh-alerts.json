@@ -1,0 +1,26 @@
+[
+  {
+    "timestamp": "2026-12-24T10:15:00Z",
+    "rule": {
+      "id": "5710",
+      "level": 10,
+      "description": "Multiple authentication failures"
+    },
+    "agent": {"name": "linux-endpoint"},
+    "data": {"srcip": "198.51.100.24"},
+    "full_log": "Synthetic training event: repeated failed SSH login attempts from 198.51.100.24"
+  },
+  {
+    "timestamp": "2026-12-24T10:18:00Z",
+    "rule": {
+      "id": "100200",
+      "level": 5,
+      "description": "Suspicious executable hash observed"
+    },
+    "agent": {"name": "windows-workstation"},
+    "syscheck": {
+      "sha256_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "full_log": "Synthetic training event: test hash only; no malware file is included"
+  }
+]
