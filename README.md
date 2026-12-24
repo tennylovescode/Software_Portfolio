@@ -13,6 +13,7 @@ A collection of practical projects demonstrating software development, cloud arc
 | [Serverless REST API](./serverless-rest-api/) | AWS Lambda, API Gateway, DynamoDB, CloudWatch | Serverless task API with validation, logging and error handling |
 | [Static Website Deployment](./aws-static-website/) | HTML, CSS, JavaScript, S3, CloudFront | Responsive static portfolio site and AWS deployment guide |
 | [Multi-Threaded Task Scheduler](./multithreaded-task-scheduler/) | Python, threading, queues | Concurrent task execution with worker threads and safe queue handling |
+| [SOC Alert Triage & Threat Intelligence](./python-alert-triage/) | Python, Wazuh JSON, VirusTotal API | Parses exported security alerts, extracts indicators, optionally enriches IOCs and prioritises investigations |
 
 Each project has its own README with setup and usage instructions. Cloud deployment guides describe configuration requirements; actual deployment requires the relevant cloud account and resources.
 
