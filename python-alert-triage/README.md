@@ -83,7 +83,7 @@ Alerts processed: 1
   Agent: linux-endpoint
   Rule: 5710 (level 10)
   Indicators: 198.51.100.24
-  Score: 30/100
+  Score: 40/100
 ```
 
 The score shown above is an illustrative offline result; the sample IP is reserved for documentation and cannot be treated as a real hostile source.
