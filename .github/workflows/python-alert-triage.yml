@@ -1,0 +1,29 @@
+name: Python Alert Triage
+
+on:
+  push:
+    paths:
+      - "python-alert-triage/**"
+      - ".github/workflows/python-alert-triage.yml"
+  pull_request:
+    paths:
+      - "python-alert-triage/**"
+      - ".github/workflows/python-alert-triage.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        working-directory: python-alert-triage
+        run: python -m unittest discover -s tests -v
+      - name: Run sample triage
+        working-directory: python-alert-triage
+        run: python triage.py --input samples/wazuh-alerts.json --output /tmp/triage-report.json
